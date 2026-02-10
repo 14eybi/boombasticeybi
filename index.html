@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Go Out With Me?</title>
+<style>
+    body {
+        background: pink;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+    h1 {
+        font-size: 2.5em;
+        color: red;
+    }
+    button {
+        padding: 15px 30px;
+        font-size: 1.2em;
+        margin: 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    #yesBtn {
+        background: red;
+        color: white;
+    }
+    #noBtn {
+        background: white;
+        color: red;
+        border: 2px solid red;
+        position: absolute;
+    }
+</style>
+</head>
+<body>
+    <h1>Hi baby will you go on a Valentines date with me? ❤</h1>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    // Move "No" button when mouse hovers
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    });
+
+    // Yes button click → go to second page
+    yesBtn.addEventListener("click", () => {
+        window.location.href = "romantics.html";
+    });
+</script>
+</body>
+</html>
